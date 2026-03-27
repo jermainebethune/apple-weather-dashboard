@@ -1,39 +1,36 @@
-# Apple Weather Dashboard 
+# Weather Stack (37signals Style) ⛰️
 
-A dynamic, high-performance weather dashboard built with the **"Majestic Monolith"** philosophy. This project delivers real-time weather data for global cities using a sophisticated "Liquid Glass" aesthetic inspired by Apple's Human Interface Guidelines.
+A straightforward, high-utility weather dashboard built with the **"Majestic Monolith"** philosophy. This branch reimagines the application using the "Industrial Chic" aesthetic pioneered by 37signals (the makers of Basecamp and HEY).
+
+## 💡 The 37signals Approach
+
+This version of the dashboard prioritizes clarity, honesty, and opinionated defaults over trendy minimalism. 
+
+- **Industrial Chic**: A functional, tactile design using high-contrast borders and the signature **Basecamp Gold** (#FFD60A).
+- **Literary Typography**: Bold, scannable headlines paired with clear system fonts to support a "copy-first" hierarchy.
+- **Card-Based Stack**: Weather data is organized into structured cards, inspired by Basecamp 4 and HEY's "Imbox" patterns.
+- **Familiar UI**: Standard web conventions and "honest" elements like condition pills and stat boxes.
 
 ## 🚀 Features
 
-- **Real-Time Data**: Live weather updates for Tokyo, Singapore, New York, Miami, and Los Angeles via the `wttr.in` API.
-- **Apple "Liquid Glass" Design**: 
-  - **Glassmorphism**: High-quality `backdrop-filter` effects with semi-transparent layering.
-  - **Vibrant Gradients**: Dynamic backgrounds that respond to the depth of the interface.
-  - **SF Pro Typography**: Clean, high-contrast typographic hierarchy.
+- **Real-Time Data**: Live weather for Tokyo, Singapore, New York, Miami, and Los Angeles via `wttr.in`.
 - **Hotwire Powered**: 
-  - **Turbo Frames**: Each city card loads and updates independently without full page reloads.
-  - **Stimulus JS**: Minimal "sprinkles" of JavaScript for periodic data refreshing.
-- **Zero Heavy Frameworks**: 100% Vanilla CSS and standard Ruby on Rails conventions—no React, no Tailwind, no bloat.
+  - **Turbo Frames**: Independent, asynchronous city updates.
+  - **Stimulus JS**: Lightweight "sprinkles" for automatic data refreshing.
+- **Zero Bloat**: 100% Vanilla CSS and Ruby on Rails.
 
 ## 🛠 Tech Stack
 
-- **Backend**: Ruby on Rails (Latest)
+- **Backend**: Ruby on Rails 8.x
 - **Frontend**: Hotwire (Turbo & Stimulus)
-- **Styling**: Vanilla CSS (Hand-written)
-- **Data Source**: `wttr.in` (JSON API)
-- **Deployment Ready**: Configured for Kamal and Docker.
-
-## 📖 Design Evolution
-
-This project includes three distinct design "modes" implemented during development:
-1. **Wall Street Journal**: High-density, authoritative newspaper aesthetic (`wsj.css`).
-2. **Google Material 3**: Airy, tonal cards with "Material You" logic (`google.css`).
-3. **Apple HIG (Current)**: The "Liquid Glass" interface currently active (`apple.css`).
+- **Styling**: Vanilla CSS (37signals-inspired)
+- **Architecture**: The Majestic Monolith
 
 ## ⚙️ Getting Started
 
 ### Prerequisites
 - Ruby 3.2+
-- Rails 7.1+
+- Rails 8.x
 - SQLite3
 
 ### Installation
@@ -43,22 +40,19 @@ This project includes three distinct design "modes" implemented during developme
    cd apple-weather-dashboard
    ```
 
-2. Install dependencies:
+2. Switch to the 37signals branch:
+   ```bash
+   git checkout style/37signals
+   ```
+
+3. Install dependencies and start:
    ```bash
    bundle install
-   ```
-
-3. Setup the database:
-   ```bash
    bin/rails db:prepare
-   ```
-
-4. Start the server:
-   ```bash
    bin/rails s
    ```
 
-5. Visit [http://localhost:3000](http://localhost:3000) to see the dashboard in action.
+4. Visit [http://localhost:3000](http://localhost:3000).
 
 ## 📜 License
-This project is open-source and available under the [MIT License](LICENSE.txt).
+MIT License.
