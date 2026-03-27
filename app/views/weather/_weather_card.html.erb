@@ -1,40 +1,40 @@
 <%= turbo_frame_tag "weather_#{city.parameterize.underscore}" do %>
-  <div class="apple-glass-card" data-controller="weather-refresh" data-weather-refresh-url-value="<%= city_weather_path(city: city) %>">
-    <div class="apple-card-header">
-      <div>
-        <h2 class="apple-city-name"><%= city %></h2>
-        <span class="apple-condition">
-          <%= weather ? weather[:condition] : "Updating..." %>
-        </span>
+  <div class="bc-card" data-controller="weather-refresh" data-weather-refresh-url-value="<%= city_weather_path(city: city) %>">
+    <div class="bc-card-header">
+      <h2 class="bc-city-title"><%= city %></h2>
+      <div class="bc-condition-pill">
+        <%= weather ? weather[:condition] : "Updating..." %>
       </div>
-      
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="white" style="opacity: 0.8;">
-        <path d="M6.76,4.84L5.34,3.42C2.1,6.67,2,11.55,5.34,14.8c3.12,3.02,8.12,3.14,11.39,0.37L12.5,12.5L6.76,4.84z M17.24,19.16l1.42,1.42 c3.24-3.24,3.34-8.12,0-11.38c-3.12-3.02-8.12-3.14-11.39-0.37L11.5,11.5L17.24,19.16z"/>
-      </svg>
     </div>
     
     <% if weather %>
-      <div class="apple-temp-main">
-        <%= weather[:temp_c] %>°
+      <div class="bc-weather-summary">
+        <div class="bc-temp-large">
+          <%= weather[:temp_c] %>°
+        </div>
+        
+        <div class="bc-grid-stats">
+          <div class="bc-stat-box">
+            <div class="bc-stat-label">Feels Like</div>
+            <div class="bc-stat-value"><%= weather[:feels_like] %>°C</div>
+          </div>
+          <div class="bc-stat-box">
+            <div class="bc-stat-label">Wind</div>
+            <div class="bc-stat-value"><%= weather[:wind_speed] %> km/h</div>
+          </div>
+          <div class="bc-stat-box">
+            <div class="bc-stat-label">Humidity</div>
+            <div class="bc-stat-value"><%= weather[:humidity] %>%</div>
+          </div>
+        </div>
       </div>
       
-      <div class="apple-stats-grid">
-        <div class="apple-stat-item">
-          <div class="apple-stat-label">Feels</div>
-          <div class="apple-stat-value"><%= weather[:feels_like] %>°</div>
-        </div>
-        <div class="apple-stat-item">
-          <div class="apple-stat-label">Wind</div>
-          <div class="apple-stat-value"><%= weather[:wind_speed] %>k</div>
-        </div>
-        <div class="apple-stat-item">
-          <div class="apple-stat-label">Humid</div>
-          <div class="apple-stat-value"><%= weather[:humidity] %>%</div>
-        </div>
+      <div class="bc-update-time">
+        Updated just now at <%= Time.now.strftime("%H:%M") %>
       </div>
     <% else %>
-      <div class="apple-temp-main" style="opacity: 0.5;">
-        --
+      <div class="bc-weather-summary">
+        <p style="color: var(--bc-gray);">Checking the weather...</p>
       </div>
     <% end %>
   </div>

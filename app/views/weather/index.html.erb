@@ -1,21 +1,20 @@
-<header class="apple-header">
-  <h1>Weather</h1>
-  <div class="current-date"><%= Date.today.strftime("%B %d") %></div>
+<header class="bc-header">
+  <h1>The Weather Stack</h1>
+  <p>Straightforward meteorological reporting for focused individuals.</p>
 </header>
 
-<main class="apple-container">
-  <div class="apple-grid">
+<main class="bc-container">
+  <div class="bc-card-stack">
     <% @cities.each do |city| %>
       <%= render partial: "weather_card", locals: { city: city, weather: nil } %>
     <% end %>
   </div>
 </main>
 
-<div class="refresh-footer">
-  <button class="apple-btn" onclick="window.location.reload()">
-    Refresh Data
-  </button>
-</div>
+<footer class="bc-footer">
+  <button class="bc-btn" onclick="window.location.reload()">Refresh Everything</button>
+  <p style="margin-top: 20px;">Built with Ruby on Rails & Hotwire • No Bloat Included.</p>
+</footer>
 
 <%# Kickstart the Turbo Frame loading %>
 <script>
