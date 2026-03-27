@@ -1,0 +1,142 @@
+:root {
+  --apple-bg-top: #3a7bd5;
+  --apple-bg-bottom: #00d2ff;
+  --apple-glass-bg: rgba(255, 255, 255, 0.2);
+  --apple-glass-border: rgba(255, 255, 255, 0.3);
+  --apple-text: #ffffff;
+  --apple-text-secondary: rgba(255, 255, 255, 0.7);
+  --apple-radius: 20px;
+}
+
+body {
+  background: linear-gradient(180deg, var(--apple-bg-top) 0%, var(--apple-bg-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--apple-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.apple-header {
+  padding: 60px 20px 20px;
+  text-align: center;
+}
+
+.apple-header h1 {
+  font-size: 34px;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.apple-header .current-date {
+  font-size: 17px;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+.apple-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.apple-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.apple-glass-card {
+  background: var(--apple-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--apple-glass-border);
+  border-radius: var(--apple-radius);
+  padding: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.apple-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.apple-city-name {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.apple-condition {
+  font-size: 17px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.apple-temp-main {
+  font-size: 80px;
+  font-weight: 200;
+  margin: 10px 0;
+  line-height: 1;
+}
+
+.apple-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.apple-stat-item {
+  text-align: center;
+}
+
+.apple-stat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.apple-stat-value {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.refresh-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-bottom: 40px;
+}
+
+.apple-btn {
+  background: var(--apple-glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--apple-glass-border);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.apple-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@media (min-width: 768px) {
+  .apple-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

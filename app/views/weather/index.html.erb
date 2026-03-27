@@ -1,0 +1,28 @@
+<header class="apple-header">
+  <h1>Weather</h1>
+  <div class="current-date"><%= Date.today.strftime("%B %d") %></div>
+</header>
+
+<main class="apple-container">
+  <div class="apple-grid">
+    <% @cities.each do |city| %>
+      <%= render partial: "weather_card", locals: { city: city, weather: nil } %>
+    <% end %>
+  </div>
+</main>
+
+<div class="refresh-footer">
+  <button class="apple-btn" onclick="window.location.reload()">
+    Refresh Data
+  </button>
+</div>
+
+<%# Kickstart the Turbo Frame loading %>
+<script>
+  document.addEventListener("turbo:load", () => {
+    document.querySelectorAll("turbo-frame").forEach(frame => {
+      const city = frame.id.replace("weather_", "").replace(/_/g, " ");
+      frame.src = `/weather/${encodeURIComponent(city)}`;
+    });
+  });
+</script>
